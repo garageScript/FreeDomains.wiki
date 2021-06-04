@@ -3,12 +3,13 @@ Welcome to the FreeDomains wiki!
 
 ## Issues
 
-* Users lose permission to push to there repo.
+### Users lose permission to push to their repo.
 
-An unknown issue is wiping out the `.ssh/authorized_keys` file. Temporary solution is to ssh into the server and run this script to copy over the keys from the `data.db` file.
+An unknown issue is wiping out the `/home/git/.ssh/authorized_keys` file. Temporary solution is to ssh into the server and run this script to copy over the keys from the `data.db` file.
 
 ```js
 // /root/authorizedKeys.js
+
   1 #!/usr/bin/env node
   2 
   3 const fs = require('fs')
