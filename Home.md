@@ -7,6 +7,7 @@ Welcome to the FreeDomains wiki!
 
 An unknown issue is wiping out the public keys inside `/home/git/.ssh/authorized_keys` file. A Temporary solution is to ssh into the server and execute this script to copy over the keys from the `data.db` file.
 
+
 ```js
 // /root/authorizedKeys.js
 
@@ -42,4 +43,9 @@ An unknown issue is wiping out the public keys inside `/home/git/.ssh/authorized
  30                 })
  31         })
  32 })
+```
+
+A cronjob was added, the script will run every day at midnight.
+```sh
+0 0 * * * /usr/bin/sh /root/authorizedKeys.js >/dev/null 2>&1
 ```
